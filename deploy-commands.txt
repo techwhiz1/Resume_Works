@@ -1,0 +1,89 @@
+# Full Deployment Commands for vertex-check Cloud Run Service
+# Copy and paste these commands, or run deploy-full.sh
+
+# ==========================================
+# 1. Set environment variables (optional but recommended)
+# ==========================================
+export OPENAI_API_KEY="your-openai-api-key-here"
+export FLASK_SECRET_KEY="your-secret-key-here"
+
+# User to Profile Mapping (REQUIRED for login system)
+# Format: JSON string mapping usernames to profile folder names
+# Example: user_01 -> Mike_Fernandez, user_02 -> Kyle_Gantz, user_03 -> both
+export USER_PROFILE_MAPPING='{"user_01": ["Mike_Fernandez"], "user_02": ["Kyle_Gantz"], "user_03": ["Mike_Fernandez", "Kyle_Gantz"]}'
+
+# ==========================================
+# 2. Authenticate with service account
+# ==========================================
+export GOOGLE_APPLICATION_CREDENTIALS="$(pwd)/service-account-key.json"
+gcloud auth activate-service-account --key-file=service-account-key.json
+
+# ==========================================
+# 3. Set gcloud project
+# ==========================================
+gcloud config set project vertex-ai-for-search
+
+# ==========================================
+# 4. Enable required APIs (if not already enabled)
+# ==========================================
+gcloud services enable cloudbuild.googleapis.com run.googleapis.com containerregistry.googleapis.com
+
+# ==========================================
+# 5. Build Docker image
+# ==========================================
+docker build -t gcr.io/vertex-ai-for-search/vertex-check .
+
+# ==========================================
+# 6. Configure Docker for GCR
+# ==========================================
+gcloud auth configure-docker
+
+# ==========================================
+# 7. Push image to Google Container Registry
+# ==========================================
+docker push gcr.io/vertex-ai-for-search/vertex-check
+
+# ==========================================
+# 8. Deploy to Cloud Run
+# ==========================================
+gcloud run deploy vertex-check \
+  --image gcr.io/vertex-ai-for-search/vertex-check \
+  --region us-central1 \
+  --platform managed \
+  --allow-unauthenticated \
+  --port 8080 \
+  --memory 512Mi \
+  --cpu 1 \
+  --timeout 300 \
+  --max-instances 10 \
+  --set-env-vars "OPENAI_API_KEY=${OPENAI_API_KEY},FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-dev-secret-key-change-in-production},USER_PROFILE_MAPPING=${USER_PROFILE_MAPPING}"
+
+# ==========================================
+# 9. Get service URL
+# ==========================================
+gcloud run services describe vertex-check --region us-central1 --format="value(status.url)"
+
+# ==========================================
+# Additional Useful Commands
+# ==========================================
+
+# View service details
+gcloud run services describe vertex-check --region us-central1
+
+# View logs
+gcloud logging read "resource.type=cloud_run_revision AND resource.labels.service_name=vertex-check" --limit 50 --project vertex-ai-for-search
+
+# Update environment variables
+gcloud run services update vertex-check \
+  --region us-central1 \
+  --update-env-vars "OPENAI_API_KEY=your-key,FLASK_SECRET_KEY=your-secret,USER_PROFILE_MAPPING={\"user_01\": [\"Mike_Fernandez\"], \"user_02\": [\"Kyle_Gantz\"]}"
+
+# Update only the image (after rebuilding)
+gcloud run services update vertex-check \
+  --image gcr.io/vertex-ai-for-search/vertex-check \
+  --region us-central1
+
+# Delete the service (if needed)
+# gcloud run services delete vertex-check --region us-central1
+
+

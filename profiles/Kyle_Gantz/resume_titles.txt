@@ -1,0 +1,11 @@
+AI ML Python
+Python, C++, Linux, ROS, middleware, vendor SDKs, APIs, embedded UI, cloud services, databases, computer vision, machine learning.
+Java, C#, Python, JavaScript, TypeScript, Spring Boot, Quarkus, React, Angular, AWS, Azure, Kubernetes, Git, Gitlab, Jira, Confluence, RESTful APIs, Agile/Scrum.
+AWS (Kinesis, Firehose, Lambda, Batch), Databricks, Spark, Python, SQL, Elasticsearch, ETL pipelines, Big Data frameworks, machine learning, cloud infrastructure.
+Looking, for, Python, and, AWS, engineer, to, build, AI, apps.
+Java, RPG, React, Angular, jQuery, HTML, JavaScript, CSS, Spring, Spring-MVC, myBatis, RESTful APIs, Agile.
+AWS, Azure, Google Cloud, GPT-4, Llama3, Gemini, LLM orchestration frameworks, MLOps, GenAI pipelines, RAG patterns, PII detection, data privacy controls.
+Python, NumPy, Pandas, Scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow, MLflow, LangChain, LlamaIndex, FAISS, Pinecone, OpenAI API, Anthropic API, Gemini API.
+Python, React, TypeScript, vector databases, embeddings, LLM orchestration frameworks, Kafka, Pulsar, ETL/ELT pipelines, LangGraph, A2A, RAG, MLOps, CI/CD.
+Python, Django, Flask, FastAPI, Git, Docker, Kubernetes, AWS, Azure, Redis, Elasticsearch, Kafka, Prometheus, Grafana, IAM, CI/CD.
+python, pyspark, java, html, css, react, angular, neo4j, azure, javascript, nosql, ml ops, containerization, devsecops.

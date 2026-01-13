@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Intelligence</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f6f6f9;
+            --card: #ffffff;
+            --text: #1f2933;
+            --accent: #2563eb;
+            --border: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 18px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 65px rgba(15, 23, 42, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 2.1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        select,
+        textarea,
+        input[type="text"] {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            background: #fff;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+        }
+
+        textarea {
+            min-height: 260px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 0.95rem 2.5rem;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .flash {
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .flash.error { background: #fee2e2; color: #991b1b; }
+        .flash.success { background: #dcfce7; color: #14532d; }
+
+        .helper {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            border: 1px dashed var(--border);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h1 style="margin: 0;">Resume Intelligence Service</h1>
+            <div style="text-align: right;">
+                <div style="font-size: 0.9rem; color: #6b7280;">Logged in as: <strong>{{ username }}</strong></div>
+                <a href="{{ url_for('logout') }}" style="font-size: 0.85rem; color: #2563eb; text-decoration: none;">Logout</a>
+            </div>
+        </div>
+        <p>Paste any job description, and the service will search the existing resume libraries, reuse the best fit, or generate a new resume that follows the Mike Fernandez template.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="helper">
+            <strong>Tips:</strong>
+            <ul>
+                <li>Education lines use the format: <code>Degree {{ '<->' }} School {{ '<->' }} Dates</code>.</li>
+                <li>Company names stay bold while all sentences are bullet points.</li>
+                <li>Keep summaries as a single, powerful paragraph for better ATS ranking.</li>
+            </ul>
+        </div>
+
+        <form method="post" action="{{ url_for('index') }}">
+            <label for="person">Resume owner</label>
+            <select name="person" id="person">
+                {% for person in people %}
+                    <option value="{{ person }}" {% if person == default_name %}selected{% endif %}>{{ person.replace('_', ' ') }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="job_description">Job description</label>
+            <textarea id="job_description" name="job_description" placeholder="Paste the full job description here" required></textarea>
+
+            <button type="submit">Generate or Match Resume</button>
+        </form>
+    </div>
+</body>
+</html>

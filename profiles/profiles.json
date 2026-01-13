@@ -1,0 +1,118 @@
+{
+  "Kyle_Gantz": {
+    "display_name": "Kyle Gantz",
+    "contact_line": "208 Ore Street, Palmerton, PA 18071 \u2022 (215) 839-6607 \u2022 kyle.soft@outlook.com",
+    "education": [
+      {
+        "degree": "Master's degree, Computer Science",
+        "school": "Penn State University",
+        "dates": "September 2010 - November 2014"
+      },
+      {
+        "degree": "Bachelor's degree, Computer Science",
+        "school": "Pennsylvania State University - Penn State Lehigh Valley",
+        "dates": "September 2006 - September 2010"
+      }
+    ],
+    "experience": [
+      {
+        "company": "NetSwagger",
+        "dates": "December 2022 - Present",
+        "title": "Senior Software Developer | Contract"
+      },
+      {
+        "company": "Recouniversal",
+        "dates": "February 2019 - November 2022",
+        "title": "Senior Software Developer | Contract"
+      },
+      {
+        "company": "Spruce InfoTech Inc.",
+        "dates": "January 2015 - January 2019",
+        "title": "Full Stack Developer | Contract"
+      }
+    ],
+    "email": "kyle.soft@outlook.com",
+    "phone": "(215) 839-6607",
+    "address": "208 Ore Street, Palmerton, PA 18071"
+  },
+  "Mike Fernandez": {
+    "display_name": "Mike Fernandez",
+    "contact_line": "280 W Faust St, New Braunfels, TX 78130 \u2022 (561) 570-6455 \u2022 mikefernandez.innovation@gmail.com",
+    "education": [
+      {
+        "degree": "Master's degree, Computer Science",
+        "school": "Texas A&M University",
+        "dates": "November 2015 - August 2017"
+      },
+      {
+        "degree": "Bachelor's degree, Computer Science",
+        "school": "Texas A&M University",
+        "dates": "September 2011 - October 2015"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Connexusfit",
+        "dates": "Feb 2022 - Present",
+        "title": "Senior Software Developer | Contract"
+      },
+      {
+        "company": "SET Solutions",
+        "dates": "Jan 2019 - Jan  2022",
+        "title": "Senior Software Developer | Contract"
+      },
+      {
+        "company": "iSphere",
+        "dates": "Sep 2017 - Jan 2019",
+        "title": "Full Stack Developer | Contract"
+      }
+    ],
+    "email": "mikefernandez.innovation@gmail.com",
+    "phone": "(561) 570-6455",
+    "address": "280 W Faust St, New Braunfels, TX 78130"
+  },
+  "Michael_Hammonds": {
+    "display_name": "Michael Hammonds",
+    "contact_line": "Avenue, New York, United States \u2022 michaelhammonds130@gmail.com",
+    "education": [
+      {
+        "degree": "Bachelor's degree, Computer Software Engineering",
+        "school": "Florida Atlantic University",
+        "dates": "Sep 2009 - May 2013"
+      }
+    ],
+    "experience": [
+      {
+        "company": "SGS Technologie",
+        "dates": "Feb 2023 - Present",
+        "title": "Senior Software Engineer"
+      },
+      {
+        "company": "MojoTech",
+        "dates": "Jun 2021 - Jan 2023",
+        "title": "Full Stack Engineer"
+      },
+      {
+        "company": "BlueLabel",
+        "dates": "Sep 2019 - May 2021",
+        "title": "Software Engineer"
+      },
+      {
+        "company": "HedgePay",
+        "dates": "Apr 2017 - Aug 2019",
+        "title": "Software Engineer"
+      },
+      {
+        "company": "OneBridge Infotech Pvt Ltd",
+        "dates": "Feb 2014 - Oct 2016",
+        "title": "Web Developer"
+      }
+    ],
+    "licenses": [
+      "CS50's Web Programming with Python and JavaScript - Florida Atlantic University",
+      "Microsoft Technology Associate (MTA) - Microsoft"
+    ],
+    "email": "michaelhammonds130@gmail.com",
+    "address": "Avenue, New York, United States"
+  }
+}

@@ -1,0 +1,76 @@
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.env
+USER_MAPPING*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+env.bak/
+venv.bak/
+
+# Service account keys and sensitive files
+service-account-key.json
+*.key
+*.pem
+*.p12
+secrets/
+*.secret
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Generated resume files (docx, pdf) - these may contain personal info
+profiles/**/*.docx
+profiles/**/*.pdf
+profiles/**/*.txt
+!profiles/profiles.json
+!profiles/**/resume_titles.txt
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# OS files
+Thumbs.db
+.DS_Store
+*.swp
+
+# Deployment scripts (may contain secrets)
+deploy.py
+deploy-full.sh
+grant-permissions-and-deploy.sh
+set-env-vars.sh
+
+# Windows batch files
+*.bat
+
+# Shell scripts (may contain secrets)
+*.sh
+!pull.bat
+!push.bat

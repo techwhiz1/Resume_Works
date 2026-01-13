@@ -1,0 +1,41 @@
+# ==========================================
+# USER PROFILE MAPPING - READY TO USE EXAMPLES
+# ==========================================
+# Copy and paste these directly into your terminal or deployment script
+# ==========================================
+
+# EXAMPLE 1: Basic Three-User Setup
+# Perfect for: user_01 (Michael only), user_02 (Mike only), user_03 (Kyle only)
+export USER_PROFILE_MAPPING='{"user_01": ["Michael_Hammonds"], "user_02": ["Mike_Fernandez"], "user_03": ["Kyle_Gantz"]}'
+
+# ==========================================
+
+# EXAMPLE 2: Extended Setup with Admin Access
+# Perfect for: Multiple users + admin/manager roles
+export USER_PROFILE_MAPPING='{"user_01": ["Michael_Hammonds"], "user_02": ["Mike_Fernandez"], "user_03": ["Kyle_Gantz"], "user_04": ["Michael_Hammonds", "Mike_Fernandez", "Kyle_Gantz"], "admin": ["Michael_Hammonds", "Mike_Fernandez", "Kyle_Gantz"], "manager": ["Michael_Hammonds", "Mike_Fernandez", "Kyle_Gantz"]}'
+
+# ==========================================
+
+# EXAMPLE 3: Simple Two-User Setup
+# Perfect for: Just two users, one profile each
+export USER_PROFILE_MAPPING='{"user_01": ["Michael_Hammonds"], "user_02": ["Mike_Fernandez"]}'
+
+# ==========================================
+
+# EXAMPLE 4: Michael Hammonds Only Setup
+# Perfect for: Single user with Michael's profile only
+export USER_PROFILE_MAPPING='{"user_01": ["Michael_Hammonds"]}'
+
+# ==========================================
+# HOW TO USE:
+# ==========================================
+# 1. Copy one of the examples above
+# 2. Paste into your terminal and press Enter
+# 3. Then run your deployment script: ./deploy-full.sh
+#
+# OR set it directly in Cloud Run:
+# gcloud run services update vertex-check \
+#   --region us-central1 \
+#   --update-env-vars "USER_PROFILE_MAPPING={\"user_01\": [\"Michael_Hammonds\"]}"
+# ==========================================
+

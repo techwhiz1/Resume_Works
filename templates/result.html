@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Workspace</title>
+    <style>
+        :root {
+            --bg: #edf2f7;
+            --card: #ffffff;
+            --border: #cbd5f5;
+            --accent: #2563eb;
+            --text: #111827;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            padding: 2rem 1rem 4rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .toolbar a,
+        .toolbar button.secondary {
+            border: none;
+            border-radius: 999px;
+            padding: 0.65rem 1.25rem;
+            background: #e2e8f0;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        textarea,
+        input[type="text"] {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            background: #fff;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .summary-box textarea { min-height: 120px; }
+        .skills-box textarea { min-height: 140px; }
+        .education-box textarea { min-height: 120px; font-family: 'Fira Code', 'Consolas', monospace; }
+        .licenses-box textarea { min-height: 120px; }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .experience-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1.25rem;
+            background: #f8fafc;
+        }
+
+        .experience-card textarea { min-height: 160px; }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        button.primary {
+            border: none;
+            border-radius: 999px;
+            padding: 0.95rem 2.75rem;
+            background: var(--accent);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        a.download {
+            border-radius: 999px;
+            padding: 0.95rem 2rem;
+            background: #111827;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .meta p {
+            margin: 0.3rem 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.75rem;
+            border-radius: 999px;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.85rem;
+            margin-right: 0.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .flash {
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .flash.error { background: #fee2e2; color: #991b1b; }
+        .flash.success { background: #dcfce7; color: #14532d; }
+
+        details {
+            margin-top: 1rem;
+        }
+
+        details pre {
+            background: #0f172a;
+            color: #f1f5f9;
+            padding: 1rem;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="toolbar">
+            <a href="{{ url_for('index') }}">← New job description</a>
+            <a class="download" href="{{ url_for('download', path=doc_path) }}">Download DOCX</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card meta">
+            <h1>Editing {{ person.replace('_', ' ') }} &mdash; {{ folder or 'new folder' }}</h1>
+            <p><strong>Status:</strong> {{ 'New resume generated' if generated else 'Existing resume found' }}</p>
+            <p><strong>Stack sentence:</strong> {{ stack_sentence or 'Unavailable' }}</p>
+            <details>
+                <summary>View job description</summary>
+                <pre>{{ job_description }}</pre>
+            </details>
+        </div>
+
+        <form method="post" action="{{ url_for('save') }}">
+            <input type="hidden" name="doc_path" value="{{ doc_path }}" />
+            <input type="hidden" name="person" value="{{ person }}" />
+            <input type="hidden" name="folder" value="{{ folder }}" />
+            <input type="hidden" name="generated" value="{{ 'true' if generated else 'false' }}" />
+            <input type="hidden" name="stacks" value="{{ stacks | join(',') }}" />
+            <textarea name="stack_sentence" hidden>{{ stack_sentence }}</textarea>
+            <textarea name="job_description" hidden>{{ job_description }}</textarea>
+            <input type="hidden" name="experience_count" value="{{ experience_count }}" />
+
+            <div class="card summary-box">
+                <label for="summary">Summary</label>
+                <textarea id="summary" name="summary" required>{{ form_state.summary }}</textarea>
+            </div>
+
+            <div class="card skills-box">
+                <label for="skills">Technical Skills (one line per bullet)</label>
+                <textarea id="skills" name="skills" required>{{ form_state.skills_text }}</textarea>
+            </div>
+
+            <div class="card education-box">
+                <label for="education">Education (Degree {{ '<->' }} School {{ '<->' }} Dates)</label>
+                <textarea id="education" name="education" required>{{ form_state.education_text }}</textarea>
+            </div>
+
+            <div class="card licenses-box">
+                <label for="licenses">Licenses & Certifications (one per line)</label>
+                <textarea id="licenses" name="licenses" required>{{ form_state.licenses_text }}</textarea>
+            </div>
+
+            <div class="card">
+                <h2>Professional Experience</h2>
+                <p>Every sentence should be a bullet. Company names stay bold; keep dates formatted as <code>Month YYYY - Month YYYY</code>.</p>
+                <div class="experience-grid">
+                    {% for experience in form_state.experiences %}
+                        <div class="experience-card">
+                            <label>Company</label>
+                            <input type="text" name="experience-{{ loop.index0 }}-company" value="{{ experience.company }}" required />
+                            <label>Dates</label>
+                            <input type="text" name="experience-{{ loop.index0 }}-dates" value="{{ experience.dates }}" required />
+                            <label>Title</label>
+                            <input type="text" name="experience-{{ loop.index0 }}-title" value="{{ experience.title }}" required />
+                            <label>Bullets (one per line)</label>
+                            <textarea name="experience-{{ loop.index0 }}-bullets" required>{{ experience.bullets_text }}</textarea>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="primary">Save Updates</button>
+                <a class="download" href="{{ url_for('download', path=doc_path) }}">Download DOCX</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
